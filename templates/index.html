@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokino Online - MVP</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <div id="info-jugador">
+            <span>Jugador: <strong id="nombre-display">---</strong></span>
+            <div id="saldo-container">
+                Saldo: <span id="saldo-valor">50</span>
+            </div>
+        </div>
+
+        <div id="mazo-display">
+            <p>Últimas cartas:</p>
+        </div>
+        <div id="cartas-mostradas">
+            <div class="carta-actual" id="carta-n"></div>
+            <div class="carta-mini" id="carta-n-1"></div>
+            <div class="carta-mini" id="carta-n-2"></div>
+        </div>
+    </header>
+
+    <main class="game-container">
+        
+        <aside id="premios-botes">
+            <h3>Botes</h3>
+            <div class="bote" id="bote-centro">Centro: <span id="saldo-centro">0</span></div>
+            <div class="bote" id="bote-esquinas">Esquinas: <span id="saldo-esquinas">0</span></div>
+            <div class="bote" id="bote-estampa">Estampa: <span id="saldo-estampa">0</span></div>
+            <div class="bote" id="bote-poker">Póker: <span id="saldo-poker">0</span></div>
+            <div class="bote" id="bote-full">Full: <span id="saldo-full">0</span></div>
+            <div class="bote" id="bote-pokino">Pokino: <span id="saldo-pokino">0</span></div>
+        </aside>
+
+        <section id="area-juego">
+            <div id="carton-humano">
+                </div>
+            <div id="acciones">
+                <button id="btn-cantar">Cantar Carta</button>
+                <button id="btn-reclamar" class="btn-destacado">¡RECLAMAR PREMIO!</button>
+            </div>
+        </section>
+
+        <aside id="puntuaciones-maquina">
+            <h3>Rivales</h3>
+            <div class="bot-status" id="bot1">Bot 1: <span id="bot1-saldo">50</span></div>
+            <div class="bot-status" id="bot2">Bot 2: <span id="bot2-saldo">50</span></div>
+            <div class="bot-status" id="bot3">Bot 3: <span id="bot3-saldo">50</span></div>
+            <div class="bot-status" id="bot4">Bot 4: <span id="bot4-saldo">50</span></div>
+        </aside>
+
+    </main>
+
+    <div id="overlay-inicio" class="modal-overlay">
+        <div class="modal-content">
+            <h2>Bienvenido al Pokino</h2>
+            <input type="text" id="input-nombre" placeholder="Introduce tu nombre...">
+            <button id="btn-iniciar">Empezar Partida</button>
+        </div>
+    </div>
+
+    <div id="overlay-mensaje" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h2 id="titulo-mensaje">¡PREMIO!</h2>
+            <p id="texto-mensaje">Has conseguido Centro.</p>
+            <button id="btn-continuar">Continuar</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
